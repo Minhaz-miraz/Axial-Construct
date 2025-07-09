@@ -1,58 +1,230 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
+import { useForm } from 'react-hook-form';
+import useAuth from '../../hooks/useAuth';
+import Swal from 'sweetalert2';
 
 const Register = () => {
-      return (
-        
-    <div className="flex flex-row-reverse h-screen font-sans">
-      {/* right Login Panel */}
-      
-      <div className="flex-1 flex flex-col justify-center items-center px-10">
-        {/* Logo */}
-    
-        
-        
+    const [role, setRole] = useState('employee');
+    const { createUser,setUser,user,loading,setLoading } = useAuth()
 
-        {/* Heading */}
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Create to Your Account</h2>
-        <p className="text-gray-500 mb-6">Create using social networks</p>
+    const { register, handleSubmit,  formState: { errors } } = useForm();
 
-        {/* Social Buttons */}
-        <div className="flex gap-4 mb-6">
-          <button className="bg-gray-100 p-3 rounded-full shadow-sm hover:bg-gray-200">🔵</button>
-          
+
+ 
+    const onSubmit = (data) => {
+        setLoading(true)
+        const { email,password} = data;
+
+        // Later: send to Firebase + database
+        createUser(email, password)
+            .then(result => {
+                // sweet alert if success
+                if (result) {
+                    Swal.fire({
+                        icon: "success",
+                        title:
+                            '<p class="font-bold">Successfully Registered</p>',
+                    });
+                }
+                setUser(result.user)
+                setLoading(false)
+            })
+            .catch(error => {
+                console.error(error);
+            })
+    };
+
+    useEffect(() => {
+        if (loading) {
+            let timerInterval;
+            Swal.fire({
+                title: "wait few moment!",
+                
+                timer: 2000,
+                timerProgressBar: true,
+                didOpen: () => {
+                    Swal.showLoading();
+                    const timer = Swal.getPopup().querySelector("b");
+                    timerInterval = setInterval(() => {
+                        timer.textContent = `${Swal.getTimerLeft()}`;
+                    }, 100);
+                },
+                willClose: () => {
+                    clearInterval(timerInterval);
+                }
+            });
+        }
+
+    }, [loading]);
+
+    const handleGoogleLogin = () => {
+        console.log("Google login clicked");
+    };
+
+    return (
+        <div className="min-h-screen flex flex-col md:flex-row font-sans">
+            {/* Left Side: Image Panel (Desktop Only) */}
+            <div className="hidden md:flex flex-col justify-center items-center w-full md:w-1/2 bg-gradient-to-br from-purple-600 to-red-500 text-white px-10">
+                <div className="text-center space-y-4">
+                    <h3 className="text-3xl font-bold">Already Have an Account?</h3>
+                    <NavLink
+                        to="/login"
+                        className="bg-white text-purple-600 font-semibold px-6 py-2 rounded-full shadow hover:bg-black hover:text-white transition animate-bounce"
+                    >
+                        Login
+                    </NavLink>
+                </div>
+            </div>
+
+            {/* Right Side: Register Form */}
+            <div className="w-full md:w-1/2 flex flex-col justify-center items-center px-6 py-10 bg-white">
+                <div className="w-full max-w-xl bg-base-100 shadow-xl p-6 rounded-lg">
+                    <h2 className="text-3xl font-bold text-center text-gray-800 mb-1">Create Your Account</h2>
+                    <p className="text-center text-gray-500 mb-4">Create using social networks or email</p>
+
+                    {/* Social Login */}
+                    <div className="flex justify-center mb-6">
+                        <button
+                            onClick={handleGoogleLogin}
+                            className="btn btn-outline btn-accent w-full md:w-2/3"
+                        >
+                            Continue with Google
+                        </button>
+                    </div>
+
+                    {/* Divider */}
+                    <div className="divider">OR</div>
+
+                    {/* Form Start */}
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        {/* Full Name */}
+                        <div>
+                            <label className="label">Full Name</label>
+                            <input
+                                type="text"
+                                placeholder="Your full name"
+                                {...register("fullname", { required: "Full name is required" })}
+                                className="input input-bordered w-full"
+                            />
+                            {errors.fullname && <p className="text-red-500 text-sm">{errors.fullname.message}</p>}
+                        </div>
+
+                        {/* Email */}
+                        <div>
+                            <label className="label">Email</label>
+                            <input
+                                type="email"
+                                placeholder="Your email"
+                                {...register("email", { required: "Email is required" })}
+                                className="input input-bordered w-full"
+                            />
+                            {errors.email && <p className="text-red-500 text-sm">{errors.email.message}</p>}
+                        </div>
+
+                        {/* Upload Photo */}
+                        <div>
+                            <label className="label">Upload Photo</label>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                {...register("photo", { required: "Photo is required" })}
+                                className="file-input file-input-bordered w-full"
+                            />
+                            {errors.photo && <p className="text-red-500 text-sm">{errors.photo.message}</p>}
+                        </div>
+
+                        {/* Role Dropdown */}
+                        <div>
+                            <label className="label">Role</label>
+                            <select
+                                className="select select-bordered w-full"
+                                {...register("role", { required: "Role is required" })}
+                                onChange={(e) => setRole(e.target.value)}
+                            >
+                                <option value="employee">Employee</option>
+                                <option value="hr">HR</option>
+                            </select>
+                            {errors.role && <p className="text-red-500 text-sm">{errors.role.message}</p>}
+                        </div>
+
+                        {/* Designation (Only if role is Employee) */}
+                        {role === "employee" && (
+                            <div>
+                                <label className="label">Designation</label>
+                                <select
+                                    className="select select-bordered w-full"
+                                    {...register("designation", { required: "Designation is required" })}
+                                >
+                                    <option value="Managing Director">Managing Director</option>
+                                    <option value="Sales Executive">Sales Executive</option>
+                                    <option value="Digital Marketer">Digital Marketer</option>
+                                    <option value="Logistics">Logistics</option>
+                                    <option value="Junior Engineer">Junior Engineer</option>
+                                </select>
+                                {errors.designation && (
+                                    <p className="text-red-500 text-sm">{errors.designation.message}</p>
+                                )}
+                            </div>
+                        )}
+
+                        {/* Bank Account */}
+                        <div>
+                            <label className="label">Bank Account No</label>
+                            <input
+                                type="text"
+                                placeholder="Account number"
+                                {...register("bank_account_no", { required: "Bank account number is required" })}
+                                className="input input-bordered w-full"
+                            />
+                            {errors.bank_account_no && (
+                                <p className="text-red-500 text-sm">{errors.bank_account_no.message}</p>
+                            )}
+                        </div>
+
+                        {/* Salary */}
+                        <div>
+                            <label className="label">Salary</label>
+                            <input
+                                type="number"
+                                placeholder="Salary"
+                                {...register("salary", { required: "Salary is required" })}
+                                className="input input-bordered w-full"
+                            />
+                            {errors.salary && <p className="text-red-500 text-sm">{errors.salary.message}</p>}
+                        </div>
+
+                        {/* Password */}
+                        <div>
+                            <label className="label">Password</label>
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                {...register("password", {
+                                    required: "Password is required",
+                                    minLength: { value: 6, message: "Must be at least 6 characters" },
+                                    validate: {
+                                        hasUpper: (value) =>
+                                            /[A-Z]/.test(value) || "Must contain at least one capital letter",
+                                        hasSpecial: (value) =>
+                                            /[!@#$%^&*(),.?":{}|<>]/.test(value) ||
+                                            "Must contain at least one special character"
+                                    }
+                                })}
+                                className="input input-bordered w-full"
+                            />
+                            {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
+                        </div>
+
+                        {/* Submit */}
+                        <button type="submit"  className="btn btn-primary w-full">
+                            Register
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        {/* Divider */}
-        <div className="flex items-center w-full max-w-md mb-6">
-          <div className="flex-grow h-px bg-gray-300"></div>
-          <span className="px-3 text-gray-400 text-sm">OR</span>
-          <div className="flex-grow h-px bg-gray-300"></div>
-        </div>
-
-        {/* Form */}
-        
-       
-      </div>
-      
-
-      {/* Right Signup Panel */}
-      
-      <div className="hidden md:flex flex-col justify-center items-center w-1/2 bg-gradient-to-br from-purple-600 to-red-500 text-white px-10 relative">
-      
-        <div className="text-center">
-          
-          <h3 className="text-3xl font-bold mb-4">Already Have an Account?</h3>
-          
-          <NavLink to='/login' className="bg-white text-emerald-500 font-medium px-6 py-2 rounded-full shadow hover:bg-black hover:text-white transition animate-bounce">
-        Login
-          </NavLink>
-        </div>
-    
-      </div>
-      
-    </div>
-  );
+    );
 };
 
 export default Register;
