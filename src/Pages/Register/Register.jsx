@@ -3,10 +3,12 @@ import { NavLink } from 'react-router';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
+import axios from 'axios';
 
 const Register = () => {
     const [role, setRole] = useState('employee');
-    const { createUser,setUser,user,loading,setLoading } = useAuth()
+    const { createUser,setUser,loading,setLoading } = useAuth()
+     const [profilePic, setProfilePic] = useState('');
 
     const { register, handleSubmit,  formState: { errors } } = useForm();
 
@@ -61,6 +63,20 @@ const Register = () => {
     const handleGoogleLogin = () => {
         console.log("Google login clicked");
     };
+          // upload img to imgbb
+    const handleImageUpload = async (e) => {
+        const image = e.target.files[0];
+        console.log(image)
+
+        const formData = new FormData();
+        formData.append('image', image);
+
+
+        const imagUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
+        const res = await axios.post(imagUploadUrl, formData)
+
+        setProfilePic(res.data.data.url);
+    }
 
     return (
         <div className="min-h-screen flex flex-col md:flex-row font-sans">
@@ -128,6 +144,7 @@ const Register = () => {
                             <input
                                 type="file"
                                 accept="image/*"
+                                onChange={handleImageUpload}
                                 {...register("photo", { required: "Photo is required" })}
                                 className="file-input file-input-bordered w-full"
                             />

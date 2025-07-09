@@ -13,8 +13,7 @@ const provider = new GoogleAuthProvider();
 const AuthProvider = ({ children }) => {
     
     const [user, setUser] = useState({})
-    console.log(user.
-displayName,user.email)
+    
     const [loading, setLoading] = useState(false)
 
      const createUser =(email,password)=>{
