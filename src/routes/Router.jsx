@@ -3,6 +3,8 @@ import Home from "../Pages/Home/Home";
 import RootLayout from "../RootLayout/RootLayout";
 import Login from "../Pages/Login/Login";
 import Register from "../Pages/Register/Register";
+import DashboardLayout from "../Pages/Dashboard/DashboardLayout/DashboardLayout";
+import WorkSheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
 
 export const router = createBrowserRouter([
   {
@@ -22,4 +24,14 @@ export const router = createBrowserRouter([
         }
     ]
   },
+  {
+    path:"/dashBoard",
+    Component:DashboardLayout,
+    children:[
+      {
+        index:true,
+        Component:WorkSheet
+      }
+    ]
+  }
 ]);

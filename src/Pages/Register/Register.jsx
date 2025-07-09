@@ -4,8 +4,10 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import axios from 'axios';
+import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const Register = () => {
+    const axiosSecure = useAxiosSecure()
     const [role, setRole] = useState('employee');
     const { createUser,setUser,loading,setLoading } = useAuth()
      const [profilePic, setProfilePic] = useState('');
@@ -29,9 +31,20 @@ const Register = () => {
                             '<p class="font-bold">Successfully Registered</p>',
                     });
                 }
+                const userInfo ={
+                    name: data.fullname,
+                    email:data.email,
+                    role:data.role,
+                    designation:data.designation,
+                    salary:data.salary,
+                    bank_account_no: data.bank_account_no,
+                    } 
+                const userRes = axiosSecure.post('/user',userInfo)
+                
                 setUser(result.user)
                 setLoading(false)
-            })
+            }
+        )
             .catch(error => {
                 console.error(error);
             })
