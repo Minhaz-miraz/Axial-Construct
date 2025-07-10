@@ -10,12 +10,12 @@ import useRole from '../../../hooks/useRole';
 
 const Worksheet = () => {
   const {role}= useRole()
-  console.log(role.name)
+
   const axiosSecure = useAxiosSecure()
     const {user} = useAuth()
     
     
-  const [editData, setEditData] = useState(null);
+  const [editData, setEditData] = useState({});
   const [showModal, setShowModal] = useState(false);
   const { register, handleSubmit, reset, watch, setValue } = useForm({
     defaultValues: {
@@ -56,7 +56,7 @@ const Worksheet = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`/api/worksheet/${id}`);
+      await axiosSecure.delete(`/worksheet/${id}`);
       refetch();
     } catch (err) {
       console.error('Delete error:', err);
@@ -67,16 +67,23 @@ const Worksheet = () => {
     setEditData(data);
     setShowModal(true);
   };
+  
 
-  const handleUpdate = async () => {
+  const handleUpdate = async (editData) => {
+    console.log(editData)
+    
     try {
-      const res = await axios.put(`/api/worksheet/${editData._id}`, editData);
+     const id = editData._id
+     console.log(id)
+      const response = await axiosSecure.patch(`/worksheet/${id}`, editData);
+      console.log(response)
       refetch();
       setShowModal(false);
       setEditData(null);
     } catch (err) {
       console.error('Update error:', err);
     }
+    
   };
 
   return (
@@ -180,7 +187,7 @@ const Worksheet = () => {
             </div>
             <div className="flex justify-end mt-4 gap-2">
               <button onClick={() => setShowModal(false)} className="btn btn-ghost">Cancel</button>
-              <button onClick={handleUpdate} className="btn btn-success">Update</button>
+              <button onClick={()=>handleUpdate(editData)} className="btn btn-success">Update</button>
             </div>
           </div>
         </div>
