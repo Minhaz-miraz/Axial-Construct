@@ -3,7 +3,7 @@ import { NavLink, Outlet } from 'react-router';
 import useRole from '../../../hooks/useRole';
 
 const DashboardLayout = () => {
-    const { role,roleLoading}= useRole()
+    const { role, roleLoading } = useRole()
     console.log(role)
     return (
         <div className="drawer lg:drawer-open">
@@ -44,34 +44,33 @@ const DashboardLayout = () => {
                     <img src="https://cdn.builtin.com/cdn-cgi/image/f=auto,fit=contain,w=200,h=200,q=100/sites/www.builtin.com/files/2021-12/axial-logo.png" alt="" className='w-10 h-10' />
                     <NavLink to="/" className="
                 px-4 py-2 rounded-lg font-medium transition-all duration-200 "
- >
-                           Home
-                        </NavLink>
-                   {/* employee role */}
-                   { role==='employee' & !roleLoading && 
-                   <>
-                       <li>
-                        <NavLink to="/dashBoard" className="
+                    >
+                        Home
+                    </NavLink>
+                    {/* employee role */}
+                    {role.role === 'employee' & !roleLoading &&
+                        <>
+                            <li>
+                                <NavLink to="/dashBoard" className="
                 px-4 py-2 rounded-lg font-medium transition-all duration-200 "
- >
-                            Work Sheet
-                        </NavLink>
-                    </li>
-                       <li>
-                        <NavLink to="payment-history" className={({ isActive }) =>
-                `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
-                }`
-              } >
-                            Payment History
-                        </NavLink>
-                    </li>
-                    </>
-                   }
-                   
-                   
+                                >
+                                    Work Sheet
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="payment-history" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                } >
+                                    Payment History
+                                </NavLink>
+                            </li>
+                        </>
+                    }
+
+
                 </ul>
             </div>
         </div>

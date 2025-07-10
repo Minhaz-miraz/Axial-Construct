@@ -5,14 +5,21 @@ import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../../hooks/useAuth';
+import useAxiosSecure from '../../../hooks/useAxiosSecure';
+import useRole from '../../../hooks/useRole';
 
 const Worksheet = () => {
+  const {role}= useRole()
+  console.log(role.name)
+  const axiosSecure = useAxiosSecure()
     const {user} = useAuth()
+    
+    
   const [editData, setEditData] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const { register, handleSubmit, reset, watch, setValue } = useForm({
     defaultValues: {
-      task: 'Sales',
+      task: 'select',
       hours: '',
       date: new Date(),
     },
@@ -20,19 +27,28 @@ const Worksheet = () => {
 
   const { data: works = [], refetch } = useQuery({
     queryKey: ['worksheet', user?.email],
+     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axios.get(`/api/worksheet?email=${user.email}`);
+      const res = await axiosSecure.get(`/worksheet?email=${user.email}`);
       return res.data.reverse();
     },
-    enabled: !!user?.email,
+   
   });
+  console.log(works)
+  
 
   const onSubmit = async (data) => {
-    const newEntry = { ...data, email: user.email };
+    const newEntry = {
+       ...data,
+       email: user.email,
+       fullName:role.name
+,
+       work_month:watch('date')
+       };
     try {
-      await axios.post('/api/worksheet', newEntry);
+      await axiosSecure.post('/worksheet', newEntry);
       refetch();
-      reset({ task: 'Sales', hours: '', date: new Date() });
+      reset({ task: 'select', hours: '', date: new Date() });
     } catch (err) {
       console.error('Add error:', err);
     }
@@ -76,6 +92,7 @@ const Worksheet = () => {
             {...register('task')}
             className="select select-bordered"
           >
+            <option defaultValue='select'>Select</option>
             <option>Sales</option>
             <option>Support</option>
             <option>Content</option>
@@ -99,6 +116,7 @@ const Worksheet = () => {
             onChange={(date) => setValue('date', date)}
             className="input input-bordered"
           />
+          
         </div>
         <button type="submit" className="btn btn-primary">Submit</button>
       </form>

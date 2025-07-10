@@ -7,18 +7,20 @@ import axios from 'axios';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const Register = () => {
+    const [userGoogleData, setUserGoogleData] = useState({})
+    const [showExtraForm, setShowExtraForm] = useState(false)
     const axiosSecure = useAxiosSecure()
     const [role, setRole] = useState('employee');
-    const { createUser,setUser,loading,setLoading } = useAuth()
-     const [profilePic, setProfilePic] = useState('');
+    const { createUser, setUser, loading, setLoading, signInWithGoogle } = useAuth()
+    const [profilePic, setProfilePic] = useState('');
 
-    const { register, handleSubmit,  formState: { errors } } = useForm();
+    const { register, handleSubmit, formState: { errors } } = useForm();
 
 
- 
+
     const onSubmit = (data) => {
         setLoading(true)
-        const { email,password} = data;
+        const { email, password } = data;
 
         // Later: send to Firebase + database
         createUser(email, password)
@@ -31,20 +33,20 @@ const Register = () => {
                             '<p class="font-bold">Successfully Registered</p>',
                     });
                 }
-                const userInfo ={
+                const userInfo = {
                     name: data.fullname,
-                    email:data.email,
-                    role:data.role,
-                    designation:data.designation,
-                    salary:data.salary,
+                    email: data.email,
+                    role: data.role,
+                    designation: data.designation,
+                    salary: data.salary,
                     bank_account_no: data.bank_account_no,
-                    } 
-                const userRes = axiosSecure.post('/user',userInfo)
-                
-                setUser(result.user)
+                }
+                const userRes = axiosSecure.post('/user', userInfo)
+
+                setUser(userRes.user)
                 setLoading(false)
             }
-        )
+            )
             .catch(error => {
                 console.error(error);
             })
@@ -55,7 +57,7 @@ const Register = () => {
             let timerInterval;
             Swal.fire({
                 title: "wait few moment!",
-                
+
                 timer: 2000,
                 timerProgressBar: true,
                 didOpen: () => {
@@ -73,10 +75,38 @@ const Register = () => {
 
     }, [loading]);
 
-    const handleGoogleLogin = () => {
-        console.log("Google login clicked");
+    const handleGoogleLogin = async () => {
+        try {
+            const res = await signInWithGoogle();
+            const googleUser = res.user;
+            setUserGoogleData({
+                name: googleUser.displayName,
+                email: googleUser.email,
+                photo: googleUser.photoURL,
+            });
+            setShowExtraForm(true); // trigger modal
+        } catch (error) {
+            console.error('Google Sign-in Error:', error);
+        }
     };
-          // upload img to imgbb
+    const handleGoogleSubmit = async (extraData) => {
+        const finalUser = {
+            ...userGoogleData,
+            ...extraData
+        };
+
+        try {
+            await axiosSecure.post('/user', finalUser);
+            Swal.fire("Success", "Account created!", "success");
+            setShowExtraForm(false);
+        } catch (err) {
+            console.error(err);
+            Swal.fire("Error", "Could not save user", "error");
+        }
+    };
+
+    ;
+    // upload img to imgbb
     const handleImageUpload = async (e) => {
         const image = e.target.files[0];
         console.log(image)
@@ -245,15 +275,82 @@ const Register = () => {
                             />
                             {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
                         </div>
+                        {showExtraForm && (
+                            <Modal onClose={() => setShowExtraForm(false)}>
+                                <form onSubmit={handleSubmit(handleGoogleSubmit)}>
+                                    {/* Include extra fields like role, salary, etc. */}
+                                    <label className="label">Role</label>
+                                    <select
+                                        className="select select-bordered w-full"
+                                        {...register("role", { required: "Role is required" })}
+                                        onChange={(e) => setRole(e.target.value)}
+                                    >
+                                        <option value="employee">Employee</option>
+                                        
+                                    </select>
+                                    {errors.role && <p className="text-red-500 text-sm">{errors.role.message}</p>}
+                                
 
-                        {/* Submit */}
-                        <button type="submit"  className="btn btn-primary w-full">
-                            Register
-                        </button>
-                    </form>
-                </div>
+                                {/* Designation (Only if role is Employee) */}
+                                {role === "employee" && (
+                                    <div>
+                                        <label className="label">Designation</label>
+                                        <select
+                                            className="select select-bordered w-full"
+                                            {...register("designation", { required: "Designation is required" })}
+                                        >
+                                            <option value="select">select</option>
+                                            <option value="Managing Director">Managing Director</option>
+                                            <option value="Sales Executive">Sales Executive</option>
+                                            <option value="Digital Marketer">Digital Marketer</option>
+                                            <option value="Logistics">Logistics</option>
+                                            <option value="Junior Engineer">Junior Engineer</option>
+                                        </select>
+                                        {errors.designation && (
+                                            <p className="text-red-500 text-sm">{errors.designation.message}</p>
+                                        )}
+                                    </div>
+                                )}
+
+                                {/* Bank Account */}
+                                <div>
+                                    <label className="label">Bank Account No</label>
+                                    <input
+                                        type="text"
+                                        placeholder="Account number"
+                                        {...register("bank_account_no", { required: "Bank account number is required" })}
+                                        className="input input-bordered w-full"
+                                    />
+                                    {errors.bank_account_no && (
+                                        <p className="text-red-500 text-sm">{errors.bank_account_no.message}</p>
+                                    )}
+                                </div>
+
+                                {/* Salary */}
+                                <div>
+                                    <label className="label">Salary</label>
+                                    <input
+                                        type="number"
+                                        placeholder="Salary"
+                                        {...register("salary", { required: "Salary is required" })}
+                                        className="input input-bordered w-full"
+                                    />
+                                    {errors.salary && <p className="text-red-500 text-sm">{errors.salary.message}</p>}
+                                </div>
+                                {/* Add more fields as needed */}
+                                <button type="submit" className="btn btn-primary">Complete Registration</button>
+                            </form>
+                            </Modal>
+                        )}
+
+                    {/* Submit */}
+                    <button type="submit" className="btn btn-primary w-full">
+                        Register
+                    </button>
+                </form>
             </div>
         </div>
+        </div >
     );
 };
 
