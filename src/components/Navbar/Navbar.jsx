@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router'; // Fixed import
 import useAuth from '../../hooks/useAuth';
 
 const Navbar = () => {
-  const { user, setUser } = useAuth();
+  const { user, logOut } = useAuth();
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -11,8 +11,10 @@ const Navbar = () => {
   ];
 
   const handleLogout = () => {
-    // Logout logic here
-    setUser(null);
+     logOut()
+            .then(result => { console.log(result) })
+            .catch(error => console.log(error))
+    ;
   };
 
   const renderNavLinks = navItems.map(({ to, label }) => (
@@ -137,7 +139,7 @@ const Navbar = () => {
               className="menu menu-sm dropdown-content mt-3 z-10 p-2 shadow bg-base-100 rounded-box w-40"
             >
               <li>
-                <button onClick={handleLogout}>Logout</button>
+                <button className='hover:bg-red-600 py-2 text-center text-lg' onClick={handleLogout}>Logout</button>
               </li>
             </ul>
           </div>

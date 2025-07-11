@@ -39,6 +39,7 @@ const Register = () => {
                     role: data.role,
                     designation: data.designation,
                     salary: data.salary,
+                    verified:false,
                     bank_account_no: data.bank_account_no,
                 }
                 const userRes = axiosSecure.post('/user', userInfo)
@@ -203,7 +204,7 @@ const Register = () => {
                                 onChange={(e) => setRole(e.target.value)}
                             >
                                 <option value="employee">Employee</option>
-                                <option value="hr">HR</option>
+                                <option value="HR">HR</option>
                             </select>
                             {errors.role && <p className="text-red-500 text-sm">{errors.role.message}</p>}
                         </div>

@@ -4,6 +4,7 @@ import useRole from '../../../hooks/useRole';
 
 const DashboardLayout = () => {
     const { role, roleLoading } = useRole()
+    console.log(role)
    
     return (
         <div className="drawer lg:drawer-open">
@@ -47,12 +48,16 @@ const DashboardLayout = () => {
                     >
                         Home
                     </NavLink>
-                    {/* employee role */}
-                    {role.role === 'employee' & !roleLoading &&
+                    
+                    {role=== 'employee' & !roleLoading &&
                         <>
                             <li>
-                                <NavLink to="/dashBoard" className="
-                px-4 py-2 rounded-lg font-medium transition-all duration-200 "
+                                <NavLink to="worksheet" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                } 
                                 >
                                     Work Sheet
                                 </NavLink>
@@ -67,6 +72,32 @@ const DashboardLayout = () => {
                                     Payment History
                                 </NavLink>
                             </li>
+                        </>
+                    }
+                    {role === 'HR' & !roleLoading &&
+                        <>
+                        <li>
+                                <NavLink to="employee-list" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                } >
+                                    Employee List
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="progress"className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                }
+                                >
+                                        Progress
+                                </NavLink>
+                            </li>
+                            
                         </>
                     }
 

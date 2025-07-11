@@ -6,6 +6,8 @@ import Register from "../Pages/Register/Register";
 import DashboardLayout from "../Pages/Dashboard/DashboardLayout/DashboardLayout";
 import WorkSheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
 import PaymentHistory from "../Pages/Dashboard/PaymentHistory/PaymentHistory";
+import EmployeeList from "../Pages/Dashboard/DashboardLayout/EmployeeList/EmployeeList";
+import Progress from "../Pages/Dashboard/DashboardLayout/Progress/Progress";
 
 export const router = createBrowserRouter([
   {
@@ -30,12 +32,21 @@ export const router = createBrowserRouter([
     Component:DashboardLayout,
     children:[
       {
-        index:true,
+        path:'worksheet',
         Component:WorkSheet
       },
       {
         path:'payment-history',
         Component:PaymentHistory
+      },
+      {
+        path:'employee-list',
+        Component:EmployeeList
+      },
+      
+      {
+        path:'progress',
+        Component:Progress
       }
     ]
   }

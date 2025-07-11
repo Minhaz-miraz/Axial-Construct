@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../../hooks/useAuth';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import useRole from '../../../hooks/useRole';
+import Swal from 'sweetalert2';
 
 const Worksheet = () => {
   const {role}= useRole()
@@ -55,6 +56,17 @@ const Worksheet = () => {
   };
 
   const handleDelete = async (id) => {
+    
+    const confirm = await Swal.fire({
+      title: "Deactivate this rider?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, deactivate",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!confirm.isConfirmed) return;
+    
     try {
       await axiosSecure.delete(`/worksheet/${id}`);
       refetch();
@@ -147,7 +159,7 @@ const Worksheet = () => {
                 <td>{new Date(item.date).toLocaleDateString()}</td>
                 <td className="space-x-2">
                   <button onClick={() => openEditModal(item)} className="btn btn-xs btn-info">Edit</button>
-                  <button onClick={() => handleDelete(item._id)} className="btn btn-xs btn-error">❌</button>
+                  <button onClick={() => handleDelete(item._id)} className="btn btn-xs btn-error">Delete</button>
                 </td>
               </tr>
             ))}
