@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
-import useAxiosSecure from '../../hooks/useAxiosSecure';
 import Swal from 'sweetalert2';
+import useAxiosSecure from '../../../../hooks/useAxiosSecure';
 
 const EmployeeList = () => {
   const axiosSecure = useAxiosSecure();
@@ -17,12 +17,12 @@ const EmployeeList = () => {
       return res.data;
     },
   });
+  console.log(employees)
 
   const handleVerifyToggle = async (employee) => {
     try {
-      const updated = await axiosSecure.patch(`/users/${employee._id}/verify`, {
-        verified: !employee.verified,
-      });
+      const updated = await axiosSecure.patch(`/users/${employee._id}/verify`,
+         { verified: !employee.verified  });
       if (updated.data.modifiedCount > 0) {
         refetch();
         Swal.fire('Success', 'Verification status updated.', 'success');
@@ -72,7 +72,7 @@ const EmployeeList = () => {
               <td>{emp.name}</td>
               <td>{emp.email}</td>
               <td>
-                <button onClick={() => handleVerifyToggle(emp)}>
+                <button onClick={() => handleVerifyToggle(emp)}  className="btn btn-xs">
                   {emp.verified ? '✅' : '❌'}
                 </button>
               </td>
@@ -85,7 +85,7 @@ const EmployeeList = () => {
                     setShowModal(true);
                   }}
                   className="btn btn-xs btn-primary"
-                  disabled={!emp.verified}
+                  disabled={!emp.verified }
                 >
                   Pay
                 </button>
