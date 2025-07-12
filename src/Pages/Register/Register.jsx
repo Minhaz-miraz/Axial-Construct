@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink } from 'react-router';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import axios from 'axios';
@@ -14,10 +14,11 @@ const Register = () => {
     const { createUser, setUser, loading, setLoading, signInWithGoogle } = useAuth()
     const [profilePic, setProfilePic] = useState('');
 
-    const { register, handleSubmit, formState: { errors } } = useForm();
+    const { register, handleSubmit,watch, formState: { errors } } = useForm();
 
 
-
+ 
+ console.log(role)
     const onSubmit = (data) => {
         setLoading(true)
         const { email, password } = data;
@@ -39,7 +40,7 @@ const Register = () => {
                     role: data.role,
                     designation: data.designation,
                     salary: data.salary,
-                    verified:false,
+                    verified: role==='HR'? true:false,
                     bank_account_no: data.bank_account_no,
                 }
                 const userRes = axiosSecure.post('/user', userInfo)
@@ -203,6 +204,7 @@ const Register = () => {
                                 {...register("role", { required: "Role is required" })}
                                 onChange={(e) => setRole(e.target.value)}
                             >
+                                <option value="employee">select</option>
                                 <option value="employee">Employee</option>
                                 <option value="HR">HR</option>
                             </select>

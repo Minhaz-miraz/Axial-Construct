@@ -100,6 +100,32 @@ const DashboardLayout = () => {
                             
                         </>
                     }
+                    {role === 'admin' & !roleLoading &&
+                        <>
+                        <li>
+                                <NavLink to="all-employee" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                } >
+                                    All Employee
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="payroll" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-indigo-600 text-white shadow-md'
+                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                }
+                                >
+                                        Payroll
+                                </NavLink>
+                            </li>
+                            
+                        </>
+                    }
 
 
                 </ul>

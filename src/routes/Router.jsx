@@ -8,6 +8,8 @@ import WorkSheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
 import PaymentHistory from "../Pages/Dashboard/PaymentHistory/PaymentHistory";
 import EmployeeList from "../Pages/Dashboard/DashboardLayout/EmployeeList/EmployeeList";
 import Progress from "../Pages/Dashboard/DashboardLayout/Progress/Progress";
+import AllEmployee from "../Pages/Dashboard/AdminPages/AllEmployee/AllEmployee";
+import Payroll from "../Pages/Dashboard/AdminPages/Payroll/Payroll";
 
 export const router = createBrowserRouter([
   {
@@ -47,6 +49,14 @@ export const router = createBrowserRouter([
       {
         path:'progress',
         Component:Progress
+      },
+      {
+        path:'all-employee',
+        Component:AllEmployee
+      },
+      {
+        path:'payroll',
+        Component:Payroll
       }
     ]
   }
