@@ -10,6 +10,7 @@ import EmployeeList from "../Pages/Dashboard/DashboardLayout/EmployeeList/Employ
 import Progress from "../Pages/Dashboard/DashboardLayout/Progress/Progress";
 import AllEmployee from "../Pages/Dashboard/AdminPages/AllEmployee/AllEmployee";
 import Payroll from "../Pages/Dashboard/AdminPages/Payroll/Payroll";
+import EmployeeDetails from "../Pages/Dashboard/HRPages/EmployeeList/EmployeeDetails/EmployeeDetails";
 
 export const router = createBrowserRouter([
   {
@@ -45,6 +46,10 @@ export const router = createBrowserRouter([
         path:'employee-list',
         Component:EmployeeList
       },
+      {
+        path:'employee-list/employee-details/:id',
+        Component:EmployeeDetails
+      },
       
       {
         path:'progress',
@@ -57,7 +62,9 @@ export const router = createBrowserRouter([
       {
         path:'payroll',
         Component:Payroll
-      }
+      },
+      
+     
     ]
   }
 ]);

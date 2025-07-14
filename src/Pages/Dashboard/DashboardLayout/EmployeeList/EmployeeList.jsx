@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useQuery } from '@tanstack/react-query';
 import Swal from 'sweetalert2';
 import useAxiosSecure from '../../../../hooks/useAxiosSecure';
+import { NavLink } from 'react-router';
 
 const EmployeeList = () => {
   const axiosSecure = useAxiosSecure();
@@ -99,7 +100,7 @@ const EmployeeList = () => {
                 </button>
               </td>
               <td>
-                <button className="btn btn-xs btn-info">View</button>
+                <NavLink to={`employee-details/${emp._id}`} className="btn btn-xs btn-info">View</NavLink>
               </td>
             </tr>
           ))}
