@@ -17,6 +17,13 @@ const EmployeeList = () => {
       return res.data;
     },
   });
+  const { data: payroll = [] } = useQuery({
+    queryKey: ['payroll'],
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/payroll/employeeId?=${selectedEmployee._id}`);
+      return res.data;
+    },
+  });
   console.log(employees)
 
   const handleVerifyToggle = async (employee) => {
@@ -33,6 +40,7 @@ const EmployeeList = () => {
   };
 
   const onSubmitPay = async (formData) => {
+    
     try {
       const payData = {
         employeeId: selectedEmployee._id,
@@ -85,7 +93,7 @@ const EmployeeList = () => {
                     setShowModal(true);
                   }}
                   className="btn btn-xs btn-primary"
-                  disabled={!emp.verified }
+                  disabled={payroll.status === 'pending' }
                 >
                   Pay
                 </button>

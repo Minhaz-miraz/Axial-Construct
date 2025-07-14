@@ -42,6 +42,7 @@ const Register = () => {
                     salary: data.salary,
                     verified: role==='HR'? true:false,
                     bank_account_no: data.bank_account_no,
+                    fired: false
                 }
                 const userRes = axiosSecure.post('/user', userInfo)
 
