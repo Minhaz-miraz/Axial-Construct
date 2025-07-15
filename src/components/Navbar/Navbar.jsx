@@ -24,8 +24,8 @@ const Navbar = () => {
       className={({ isActive }) =>
         `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
           isActive
-            ? 'bg-indigo-600 text-white shadow-md'
-            : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+            ? 'bg-green-500 text-white shadow-md'
+            : 'text-white hover:text-gray-900 hover:bg-gray-100'
         }`
       }
     >
@@ -34,7 +34,7 @@ const Navbar = () => {
   ));
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-[#003153] shadow-sm">
       {/* Navbar Start */}
       <div className="navbar-start lg:mx-20">
         <div className="dropdown">
@@ -63,10 +63,10 @@ const Navbar = () => {
               <NavLink
                 to="/dashboard"
                 className={({ isActive }) =>
-                  `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+                  `px-4 py-2 rounded-lg text-white font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-md'
-                      : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                      ? 'bg-green-500 text-white shadow-md'
+            : 'text-white hover:text-gray-900 hover:bg-gray-100'
                   }`
                 }
               >
@@ -85,9 +85,9 @@ const Navbar = () => {
           />
           <NavLink
             to="/"
-            className="btn btn-ghost text-xl hidden lg:block"
+            className="btn btn-ghost text-white text-xl hidden lg:block"
           >
-            Axial Construct
+            Axial <span className='text-green-500'>Construct</span> 
           </NavLink>
         </div>
       </div>
