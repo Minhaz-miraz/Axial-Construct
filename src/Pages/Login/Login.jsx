@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 ;
@@ -9,7 +9,9 @@ const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { logIn, setUser, loading, setLoading } = useAuth();
     const [error,setError] = useState('')
+   const location = useLocation();
     const navigate = useNavigate();
+    const from = location.state?.from || '/';
 
     const onSubmit = async (data) => {
         setLoading(true)
@@ -21,14 +23,20 @@ const Login = () => {
                     Swal.fire({
                         icon: "success",
                         title:
-                            '<p class="font-bold">Successfully Registered</p>',
+                            '<p class="font-bold">Successfully Logged in</p>',
                     });
                 }
                 setUser(res.user)
+                navigate(from)
             }
         )
             .catch(error=>{
                 setError(error.message)
+                Swal.fire({
+                        icon: "warning",
+                        title:
+                            '<p class="font-bold"> Login failed</p>',
+                    });
 
             })
 

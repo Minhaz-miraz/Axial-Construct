@@ -94,7 +94,7 @@ const EmployeeList = () => {
                     setShowModal(true);
                   }}
                   className="btn btn-xs btn-primary"
-                  disabled={payroll.status === 'pending' }
+                  disabled={employees.verified==='false' }
                 >
                   Pay
                 </button>

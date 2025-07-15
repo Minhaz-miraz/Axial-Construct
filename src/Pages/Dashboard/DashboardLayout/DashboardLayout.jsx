@@ -41,11 +41,11 @@ const DashboardLayout = () => {
             </div>
             <div className="drawer-side">
                 <label htmlFor="my-drawer-2" aria-label="close sidebar" className="drawer-overlay"></label>
-                <ul className="menu bg-base-200 text-base-content min-h-full w-80 p-4">
+                <ul className="menu bg-[#003153] text-base-content min-h-full w-80 p-4">
                     {/* Sidebar content here */}
                     <img src="https://cdn.builtin.com/cdn-cgi/image/f=auto,fit=contain,w=200,h=200,q=100/sites/www.builtin.com/files/2021-12/axial-logo.png" alt="" className='w-10 h-10' />
                     <NavLink to="/" className="
-                px-4 py-2 rounded-lg font-medium transition-all duration-200 "
+                px-4 py-2 rounded-lg font-medium transition-all duration-200 text-white "
                     >
                         Home
                     </NavLink>
@@ -55,8 +55,8 @@ const DashboardLayout = () => {
                             <li>
                                 <NavLink to="worksheet" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                        ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } 
                                 >
@@ -80,8 +80,8 @@ const DashboardLayout = () => {
                         <li>
                                 <NavLink to="employee-list" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                         ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } >
                                     Employee List
@@ -90,8 +90,8 @@ const DashboardLayout = () => {
                             <li>
                                 <NavLink to="progress"className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                        ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 }
                                 >
@@ -106,8 +106,8 @@ const DashboardLayout = () => {
                         <li>
                                 <NavLink to="all-employee" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                         ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } >
                                     All Employee
@@ -116,12 +116,23 @@ const DashboardLayout = () => {
                             <li>
                                 <NavLink to="payroll" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                        ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 }
                                 >
                                         Payroll
+                                </NavLink>
+                            </li>
+                            <li>
+                                <NavLink to="publicMessage" className={({ isActive }) =>
+                                    `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
+                                         ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
+                                    }`
+                                }
+                                >
+                                        Public Message
                                 </NavLink>
                             </li>
                             

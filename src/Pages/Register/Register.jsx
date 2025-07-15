@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { NavLink } from 'react-router';
-import { useForm, useWatch } from 'react-hook-form';
+import { NavLink, useLocation, useNavigate } from 'react-router';
+import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import axios from 'axios';
@@ -11,10 +11,13 @@ const Register = () => {
     const [showExtraForm, setShowExtraForm] = useState(false)
     const axiosSecure = useAxiosSecure()
     const [role, setRole] = useState('employee');
-    const { createUser, setUser, loading, setLoading, signInWithGoogle } = useAuth()
+    const { createUser, setUser, loading, setLoading, signInWithGoogle ,updateUserProfile} = useAuth()
     const [profilePic, setProfilePic] = useState('');
+      const location = useLocation();
+    const navigate = useNavigate();
+    const from = location.state?.from || '/';
 
-    const { register, handleSubmit,watch, formState: { errors } } = useForm();
+    const { register, handleSubmit,refetch, formState: { errors } } = useForm();
 
 
  
@@ -48,6 +51,20 @@ const Register = () => {
 
                 setUser(userRes.user)
                 setLoading(false)
+                  const userProfile = {
+                    displayName: data.name,
+                    photoURL: profilePic
+                }
+                updateUserProfile(userProfile)
+                    .then(() => {
+                        console.log('profile name pic updated');
+                        
+                        navigate(from);
+                        refetch()
+                    })
+                    .catch(error => {
+                        console.log(error)
+                    })
             }
             )
             .catch(error => {
@@ -77,6 +94,23 @@ const Register = () => {
         }
 
     }, [loading]);
+    //  const userProfile = {
+    //                 displayName: data.name,
+    //                 photoURL: profilePic
+    //             }
+    //  updateUserProfile(userProfile)
+    //                 .then(() => {
+    //                     console.log('profile name pic updated');
+    //                     navigate(from);
+    //                 })
+    //                 .catch(error => {
+    //                     console.log(error)
+    //                 })
+
+            
+    //         .catch(error => {
+    //             console.error(error);
+    //         })
 
     const handleGoogleLogin = async () => {
         try {

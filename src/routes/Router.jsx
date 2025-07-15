@@ -12,6 +12,11 @@ import AllEmployee from "../Pages/Dashboard/AdminPages/AllEmployee/AllEmployee";
 import Payroll from "../Pages/Dashboard/AdminPages/Payroll/Payroll";
 import EmployeeDetails from "../Pages/Dashboard/HRPages/EmployeeList/EmployeeDetails/EmployeeDetails";
 import ContactUs from "../Pages/ContactUs/ContactUs";
+import PublicMessage from "../Pages/Dashboard/AdminPages/PublicMessage/PublicMessage";
+import PrivateRoute from "../route/Privateroute";
+import Worksheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
+import AdminRoute from "../route/AdminRoute";
+import Forbidden from "../Pages/forbidden/Forbidden";
 
 export const router = createBrowserRouter([
   {
@@ -33,16 +38,24 @@ export const router = createBrowserRouter([
         {
           path:'/ContactUs',
           Component:ContactUs
+        },
+        {
+          path:'/forbidden',
+          Component:Forbidden,
         }
     ]
   },
   {
     path:"/dashBoard",
-    Component:DashboardLayout,
+   element:<PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
     children:[
       {
         path:'worksheet',
-        Component:WorkSheet
+        element:<PrivateRoute><Worksheet></Worksheet></PrivateRoute>
+      },
+      {
+        path:'publicMessage',
+        element:<AdminRoute><PublicMessage></PublicMessage></AdminRoute>
       },
       {
         path:'payment-history',

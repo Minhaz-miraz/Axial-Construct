@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router'; // Fixed import
 import useAuth from '../../hooks/useAuth';
 
 const Navbar = () => {
-  const { user, logOut } = useAuth();
+  const { user, logOut,updateUserProfile } = useAuth();
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -129,7 +129,7 @@ const Navbar = () => {
             <div tabIndex={0} className="btn btn-ghost btn-circle avatar">
               <div className="w-10 rounded-full">
                 <img
-                  src={user.photoURL || 'https://i.pravatar.cc/150?img=3'}
+                  src={updateUserProfile.photoURL || 'https://i.pravatar.cc/150?img=3'}
                   alt="User"
                 />
               </div>

@@ -1,40 +1,113 @@
 import React, { useState } from 'react';
-import { useForm } from 'react-hook-form';
 import { Facebook, Instagram, Twitter, MessageCircle, Phone, Mail, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 
 const ContactUs = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+  const [formData, setFormData] = useState({
+    fullName: '',
+    phone: '',
+    email: '',
+    message: ''
+  });
+  const [errors, setErrors] = useState({});
 
-  const {register,handleSubmit,formState: { errors },reset} = useForm({mode: 'onChange'});
-
-  // Form submission handler
-  const onSubmit = async (data) => {
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      // Replace this with your actual API endpoint
-      const response = await fetch('/public-message', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...data,
-          timestamp: new Date().toISOString()
-        })
-      });
-
-      if (!response.ok) {
+  // Simulate axios secure hook for demo
+  const axiosSecure = {
+    post: async (url, data) => {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Simulate random success/failure for demo
+      if (Math.random() > 0.2) {
+        return { data: { success: true, message: 'Message sent successfully' } };
+      } else {
         throw new Error('Failed to send message');
       }
+    }
+  };
 
-      const result = await response.json();
-      console.log('Form submitted successfully:', result);
+  // Input validation
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required';
+    } else if (formData.fullName.length < 2) {
+      newErrors.fullName = 'Name must be at least 2 characters';
+    } else if (!/^[A-Za-z\s]+$/.test(formData.fullName)) {
+      newErrors.fullName = 'Name can only contain letters and spaces';
+    }
+
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Phone number is required';
+    } else if (!/^[\+]?[\d\s\-\(\)]{10,}$/.test(formData.phone)) {
+      newErrors.phone = 'Please enter a valid phone number';
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+    } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email)) {
+      newErrors.email = 'Please enter a valid email address';
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required';
+    } else if (formData.message.length < 10) {
+      newErrors.message = 'Message must be at least 10 characters';
+    } else if (formData.message.length > 500) {
+      newErrors.message = 'Message must not exceed 500 characters';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  // Handle input changes
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({
+        ...prev,
+        [name]: ''
+      }));
+    }
+  };
+
+  // Form submission handler
+  const handleSubmit = async (e) => {
+    if (e) e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+    
+    const message = {
+      ...formData,
+      time: new Date().toISOString()
+    };
+
+    try {
+      const response = await axiosSecure.post('/publicMessage', message);
+      
+      console.log('Response:', response);
       
       setSubmitStatus('success');
-      reset(); // Clear form after successful submission
+      setFormData({
+        fullName: '',
+        phone: '',
+        email: '',
+        message: ''
+      });
       
       // Auto-hide success message after 5 seconds
       setTimeout(() => setSubmitStatus(null), 5000);
@@ -88,51 +161,39 @@ const ContactUs = () => {
             )}
 
             {/* Contact Form */}
-            <div onSubmit={handleSubmit(onSubmit)}>
+            <div>
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 {/* Full Name */}
                 <div>
                   <input
-                    {...register('fullName', {
-                      required: 'Full name is required',
-                      minLength: {
-                        value: 2,
-                        message: 'Name must be at least 2 characters'
-                      },
-                      pattern: {
-                        value: /^[A-Za-z\s]+$/,
-                        message: 'Name can only contain letters and spaces'
-                      }
-                    })}
                     type="text"
+                    name="fullName"
+                    value={formData.fullName}
+                    onChange={handleInputChange}
                     placeholder="Full name"
                     className={`w-full px-4 py-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors ${
                       errors.fullName ? 'border-red-500' : 'border-gray-300'
                     }`}
                   />
                   {errors.fullName && (
-                    <p className="mt-1 text-sm text-red-600">{errors.fullName.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{errors.fullName}</p>
                   )}
                 </div>
 
                 {/* Phone */}
                 <div>
                   <input
-                    {...register('phone', {
-                      required: 'Phone number is required',
-                      pattern: {
-                        value: /^[\+]?[\d\s\-\(\)]{10,}$/,
-                        message: 'Please enter a valid phone number'
-                      }
-                    })}
                     type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
                     placeholder="Phone"
                     className={`w-full px-4 py-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors ${
                       errors.phone ? 'border-red-500' : 'border-gray-300'
                     }`}
                   />
                   {errors.phone && (
-                    <p className="mt-1 text-sm text-red-600">{errors.phone.message}</p>
+                    <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
                   )}
                 </div>
               </div>
@@ -140,38 +201,26 @@ const ContactUs = () => {
               {/* Email */}
               <div className="mb-6">
                 <input
-                  {...register('email', {
-                    required: 'Email is required',
-                    pattern: {
-                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: 'Please enter a valid email address'
-                    }
-                  })}
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
                   placeholder="Email Address"
                   className={`w-full px-4 py-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors ${
                     errors.email ? 'border-red-500' : 'border-gray-300'
                   }`}
                 />
                 {errors.email && (
-                  <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                  <p className="mt-1 text-sm text-red-600">{errors.email}</p>
                 )}
               </div>
 
               {/* Message */}
               <div className="mb-6">
                 <textarea
-                  {...register('message', {
-                    required: 'Message is required',
-                    minLength: {
-                      value: 10,
-                      message: 'Message must be at least 10 characters'
-                    },
-                    maxLength: {
-                      value: 500,
-                      message: 'Message must not exceed 500 characters'
-                    }
-                  })}
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
                   placeholder="Message"
                   rows="5"
                   className={`w-full px-4 py-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors resize-none ${
@@ -179,13 +228,14 @@ const ContactUs = () => {
                   }`}
                 />
                 {errors.message && (
-                  <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>
+                  <p className="mt-1 text-sm text-red-600">{errors.message}</p>
                 )}
               </div>
 
               {/* Submit Button */}
               <button
-                onClick={handleSubmit(onSubmit)}
+                type="button"
+                onClick={handleSubmit}
                 disabled={isSubmitting}
                 className={`w-full md:w-auto px-8 py-4 font-semibold rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 ${
                   isSubmitting
