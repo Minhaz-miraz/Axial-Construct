@@ -1,8 +1,14 @@
 import React, { useState } from 'react';
-import { Phone, MapPin, Mail, Send, ArrowRight } from 'lucide-react';
+import { Phone, MapPin, Mail, Send, ArrowRight,ArrowUp  } from 'lucide-react';
 
 const Footer = () => {
   const [email, setEmail] = useState('');
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -123,9 +129,9 @@ const Footer = () => {
 
       {/* Floating Action Button */}
       <div className="fixed bottom-6 right-6 z-50">
-        <button className="bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors group">
+        <button onClick={scrollToTop} className="bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center transition-colors group">
           <div className="w-6 h-6 border-2 border-white rounded-sm flex items-center justify-center">
-            <div className="w-2 h-2 bg-white rounded-full group-hover:scale-110 transition-transform"></div>
+            <ArrowUp />
           </div>
         </button>
       </div>
