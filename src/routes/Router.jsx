@@ -11,6 +11,7 @@ import Progress from "../Pages/Dashboard/DashboardLayout/Progress/Progress";
 import AllEmployee from "../Pages/Dashboard/AdminPages/AllEmployee/AllEmployee";
 import Payroll from "../Pages/Dashboard/AdminPages/Payroll/Payroll";
 import EmployeeDetails from "../Pages/Dashboard/HRPages/EmployeeList/EmployeeDetails/EmployeeDetails";
+import ContactUs from "../Pages/ContactUs/ContactUs";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,11 @@ export const router = createBrowserRouter([
         {
           path:'/register',
           Component:Register
+        },
+        
+        {
+          path:'/ContactUs',
+          Component:ContactUs
         }
     ]
   },

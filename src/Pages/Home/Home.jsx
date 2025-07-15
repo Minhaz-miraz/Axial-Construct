@@ -33,9 +33,7 @@ const Home = () => {
                     <FAQ/>
                 </div>
             </section>
-            <div>
-                <Footer></Footer>
-            </div>
+            
             
             
         </div>

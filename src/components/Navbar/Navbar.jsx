@@ -7,7 +7,7 @@ const Navbar = () => {
 
   const navItems = [
     { to: '/', label: 'Home' },
-    { to: '/AboutUs', label: 'About Us' },
+    { to: '/contactUs', label: 'Contact Us' },
   ];
 
   const handleLogout = () => {
@@ -56,19 +56,19 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow"
+            className="menu bg-[#003153] menu-sm dropdown-content rounded-box z-10 mt-3 w-52 p-2 shadow"
           >
             {renderNavLinks}
             {user && (
               <NavLink
                 to="/dashboard"
-                className={({ isActive }) =>
-                  `px-4 py-2 rounded-lg text-white font-medium transition-all duration-200 ${
-                    isActive
-                      ? 'bg-green-500 text-white shadow-md'
-            : 'text-white hover:text-gray-900 hover:bg-gray-100'
-                  }`
-                }
+               className={({ isActive }) =>
+                `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
+                  isActive
+                    ? 'bg-green-500 text-white shadow-md'
+                    : 'text-white hover:text-gray-900 hover:bg-gray-100'
+                }`
+              }
               >
                 Dashboard
               </NavLink>
@@ -102,8 +102,8 @@ const Navbar = () => {
               className={({ isActive }) =>
                 `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-md'
-                    : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                    ? 'bg-green-500 text-white shadow-md'
+                    : 'text-white hover:text-gray-900 hover:bg-gray-100'
                 }`
               }
             >

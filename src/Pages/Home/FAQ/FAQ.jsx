@@ -30,7 +30,7 @@ const FAQ = () => {
           <h2 className="text-3xl font-bold text-gray-900 mb-4">
             If Your Question Is Not Here <span className="text-green-500">Contact Us </span> 
           </h2>
-          <NavLink to="/contact-us" className="bg-orange-400 p-3 mt-5">Contact Us</NavLink>
+          <NavLink to="/contactUs" className="bg-orange-400 p-3 mt-5">Contact Us</NavLink>
         </div>
         </div>
     );
