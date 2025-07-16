@@ -63,8 +63,10 @@ const Register = () => {
                     console.log('Profile updated successfully');
 
                     // Set user data and navigate
-                    setUser({...result?.user,displayName: data.fullname,
-                        photoURL: profilePic});
+                    setUser({
+                        ...result?.user, displayName: data.fullname,
+                        photoURL: profilePic
+                    });
                     navigate(from);
 
                 } catch (dbError) {
@@ -134,18 +136,15 @@ const Register = () => {
     ;
     // upload img to imgbb
     const handleImageUpload = async (e) => {
-        console.log('hello')
         const image = e.target.files[0];
-        console.log(image)
+        console.log('upload image in reg form:', image)
 
         const formData = new FormData();
         formData.append('image', image);
 
 
-        const imagUploadUrl =` https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
+        const imagUploadUrl = ` https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
         const res = await axios.post(imagUploadUrl, formData)
-        console.log(res)
-
         setProfilePic(res.data.data.url);
     }
 
@@ -216,10 +215,14 @@ const Register = () => {
                                 type="file"
                                 accept="image/*"
                                 onChange={handleImageUpload}
-                                {...register("photo", { required: "Photo is required" })}
                                 className="file-input file-input-bordered w-full"
                             />
-                            {errors.photo && <p className="text-red-500 text-sm">{errors.photo.message}</p>}
+                            {/* Show preview if image is uploaded */}
+                            {profilePic && (
+                                <div className="mt-2">
+                                    <img src={profilePic} alt="Preview" className="w-20 h-20 object-cover rounded" />
+                                </div>
+                            )}
                         </div>
 
                         {/* Role Dropdown */}

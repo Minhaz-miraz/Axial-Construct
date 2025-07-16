@@ -1,10 +1,13 @@
 import React from 'react';
 import { NavLink, Outlet } from 'react-router';
 import useRole from '../../../hooks/useRole';
+import useAuth from '../../../hooks/useAuth';
 
 const DashboardLayout = () => {
     const { role, roleLoading } = useRole()
-   console.log(role,roleLoading)
+    const { user }
+        = useAuth()
+    console.log(role, roleLoading)
     return (
         <div className="drawer lg:drawer-open">
             <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
@@ -47,8 +50,8 @@ const DashboardLayout = () => {
                     >
                         Home
                     </NavLink>
-                    
-                    {role=== 'employee' & !roleLoading &&
+
+                    {role === 'employee' & !roleLoading &&
                         <>
                             <li>
                                 <NavLink to="worksheet" className={({ isActive }) =>
@@ -56,7 +59,7 @@ const DashboardLayout = () => {
                                         ? 'bg-green-500 text-white shadow-md'
                                         : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
-                                } 
+                                }
                                 >
                                     Work Sheet
                                 </NavLink>
@@ -64,8 +67,8 @@ const DashboardLayout = () => {
                             <li>
                                 <NavLink to="payment-history" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                        ? 'bg-indigo-600 text-white shadow-md'
-                                        : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'
+                                        ? 'bg-green-500 text-white shadow-md'
+                                        : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } >
                                     Payment History
@@ -75,10 +78,10 @@ const DashboardLayout = () => {
                     }
                     {role === 'HR' & !roleLoading &&
                         <>
-                        <li>
+                            <li>
                                 <NavLink to="employee-list" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                         ? 'bg-green-500 text-white shadow-md'
+                                        ? 'bg-green-500 text-white shadow-md'
                                         : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } >
@@ -86,25 +89,25 @@ const DashboardLayout = () => {
                                 </NavLink>
                             </li>
                             <li>
-                                <NavLink to="progress"className={({ isActive }) =>
+                                <NavLink to="progress" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
                                         ? 'bg-green-500 text-white shadow-md'
                                         : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 }
                                 >
-                                        Progress
+                                    Progress
                                 </NavLink>
                             </li>
-                            
+
                         </>
                     }
                     {role === 'admin' & !roleLoading &&
                         <>
-                        <li>
+                            <li>
                                 <NavLink to="all-employee" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                         ? 'bg-green-500 text-white shadow-md'
+                                        ? 'bg-green-500 text-white shadow-md'
                                         : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 } >
@@ -119,24 +122,32 @@ const DashboardLayout = () => {
                                     }`
                                 }
                                 >
-                                        Payroll
+                                    Payroll
                                 </NavLink>
                             </li>
                             <li>
                                 <NavLink to="publicMessage" className={({ isActive }) =>
                                     `px-4 py-2 rounded-lg font-medium transition-all duration-200 ${isActive
-                                         ? 'bg-green-500 text-white shadow-md'
+                                        ? 'bg-green-500 text-white shadow-md'
                                         : 'text-white hover:text-gray-900 hover:bg-gray-100'
                                     }`
                                 }
                                 >
-                                        Public Message
+                                    Public Message
                                 </NavLink>
                             </li>
-                            
+
                         </>
                     }
-
+                    <div className='border border-orange-400  lg:w-[150px] lg:mt-10 lg:p-5'>
+                        
+                        <div> 
+                            <img src={user.photoURL} className='w-15 rounded-full' alt="" />
+                        </div>
+                        <div>
+                            <h1 className='text-white'>User: {user.displayName}</h1>
+                        </div>
+                    </div>
 
                 </ul>
             </div>

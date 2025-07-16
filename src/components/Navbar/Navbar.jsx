@@ -126,16 +126,16 @@ const Navbar = () => {
           </div>
         ) : (
           <div className="dropdown dropdown-end ml-2">
-            <div tabIndex={0} className="btn btn-ghost btn-circle avatar">
-              <div className="w-10 rounded-full">
+            <div tabIndex={0} className="btn btn-ghost avatar">
+              <div className="lg:w-15  rounded-full">
                 <img
-                  src={updateUserProfile.photoURL || 'https://i.pravatar.cc/150?img=3'}
+                  src={user.photoURL || 'https://i.pravatar.cc/150?img=3'}
                   alt="User"
                 />
               </div>
             </div>
             <ul
-              tabIndex={0}
+              
               className="menu menu-sm dropdown-content mt-3 z-10 p-2 shadow bg-base-100 rounded-box w-40"
             >
               <li>
