@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {  useState } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
@@ -10,7 +10,7 @@ const Register = () => {
     const [showExtraForm, setShowExtraForm] = useState(false)
     const axiosSecure = useAxiosSecure()
     const [role, setRole] = useState('employee');
-    const { createUser, setUser, loading, setLoading, signInWithGoogle, updateUserProfile } = useAuth()
+    const { createUser, setUser, setLoading, signInWithGoogle, updateUserProfile } = useAuth()
     const [profilePic, setProfilePic] = useState('');
     const location = useLocation();
     const navigate = useNavigate();

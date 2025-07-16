@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import useAuth from '../../../hooks/useAuth';

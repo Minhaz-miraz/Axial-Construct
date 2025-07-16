@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router'; // Fixed import
 import useAuth from '../../hooks/useAuth';
 
 const Navbar = () => {
-  const { user, logOut,updateUserProfile } = useAuth();
+  const { user, logOut } = useAuth();
 
   const navItems = [
     { to: '/', label: 'Home' },
@@ -80,7 +80,7 @@ const Navbar = () => {
         <div className="flex items-center">
           <img
             src="https://cdn.builtin.com/cdn-cgi/image/f=auto,fit=contain,w=200,h=200,q=100/sites/www.builtin.com/files/2021-12/axial-logo.png"
-            className="w-10 h-10"
+            className="lg:w-10 lg:h-10 w-5 h-5 "
             alt="Logo"
           />
           <NavLink
@@ -127,7 +127,7 @@ const Navbar = () => {
         ) : (
           <div className="dropdown dropdown-end ml-2">
             <div tabIndex={0} className="btn btn-ghost avatar">
-              <div className="lg:w-15  rounded-full">
+              <div  className="lg:w-10 lg:h-10 w-8 h-8 rounded-full">
                 <img
                   src={user.photoURL || 'https://i.pravatar.cc/150?img=3'}
                   alt="User"

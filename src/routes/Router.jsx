@@ -18,6 +18,7 @@ import Worksheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
 import Forbidden from "../Pages/forbidden/Forbidden";
 import HRRoute from "../route/HRRoute";
 import AdminRoute from "../route/AdminRoute";
+import EmployeeRoute from "../route/EmployeeRoute";
 
 export const router = createBrowserRouter([
   {
@@ -52,7 +53,7 @@ export const router = createBrowserRouter([
     children:[
       {
         path:'worksheet',
-        element:<PrivateRoute><Worksheet></Worksheet></PrivateRoute>
+        element:<EmployeeRoute><Worksheet></Worksheet></EmployeeRoute>
       },
       {
         path:'publicMessage',
@@ -60,15 +61,15 @@ export const router = createBrowserRouter([
       },
       {
         path:'payment-history',
-        Component:PaymentHistory
+        element:<EmployeeRoute><PaymentHistory></PaymentHistory></EmployeeRoute>
       },
       {
         path:'employee-list',
-        Component:EmployeeList
+        element:<HRRoute><EmployeeList></EmployeeList></HRRoute>
       },
       {
         path:'employee-list/employee-details/:id',
-        Component:EmployeeDetails
+        element:<HRRoute><EmployeeDetails></EmployeeDetails></HRRoute>
       },
       
       {
