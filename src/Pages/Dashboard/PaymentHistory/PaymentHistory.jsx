@@ -13,7 +13,7 @@ const PaymentHistory = () => {
   const { data: payments = [], isLoading, isError } = useQuery({
     queryKey: ['paymentHistory', user?.email],
     queryFn: async () => {
-      const res = await axiosSecure.get(`/payroll/employee/${user.email}`);
+      const res = await axiosSecure.get(`/payroll/employee?email=${user.email}`);
       return res.data;
     },
     enabled: !!user?.email,
