@@ -58,10 +58,10 @@ const Worksheet = () => {
   const handleDelete = async (id) => {
     
     const confirm = await Swal.fire({
-      title: "Deactivate this rider?",
+      title: "Delete this Work summary?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonText: "Yes, deactivate",
+      confirmButtonText: "Yes, Delete",
       cancelButtonText: "Cancel",
     });
 
