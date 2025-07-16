@@ -1,12 +1,10 @@
 import React from 'react';
 import { NavLink, Outlet } from 'react-router';
 import useRole from '../../../hooks/useRole';
-import useAxiosSecure from '../../../hooks/useAxiosSecure';
-import { useQuery } from '@tanstack/react-query';
 
 const DashboardLayout = () => {
     const { role, roleLoading } = useRole()
-   
+   console.log(role,roleLoading)
     return (
         <div className="drawer lg:drawer-open">
             <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />

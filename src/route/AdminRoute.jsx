@@ -11,7 +11,7 @@ const AdminRoute = ({ children }) => {
         return <span className="loading loading-spinner loading-xl"></span>
     }
 
-    if (!user || role !== 'admin') {
+    if ( role !== 'admin') {
         return <Navigate state={{ from: location.pathname }} to="/forbidden"></Navigate>
     }
 

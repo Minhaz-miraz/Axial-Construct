@@ -15,8 +15,9 @@ import ContactUs from "../Pages/ContactUs/ContactUs";
 import PublicMessage from "../Pages/Dashboard/AdminPages/PublicMessage/PublicMessage";
 import PrivateRoute from "../route/Privateroute";
 import Worksheet from "../Pages/Dashboard/WorkSheet/WorkSheet";
-import AdminRoute from "../route/AdminRoute";
 import Forbidden from "../Pages/forbidden/Forbidden";
+import HRRoute from "../route/HRRoute";
+import AdminRoute from "../route/AdminRoute";
 
 export const router = createBrowserRouter([
   {
@@ -72,15 +73,15 @@ export const router = createBrowserRouter([
       
       {
         path:'progress',
-        Component:Progress
+        element:<HRRoute><Progress></Progress></HRRoute>
       },
       {
         path:'all-employee',
-        Component:AllEmployee
+         element:<AdminRoute><AllEmployee></AllEmployee></AdminRoute>
       },
       {
         path:'payroll',
-        Component:Payroll
+        element:<AdminRoute><Payroll></Payroll></AdminRoute>
       },
       
      

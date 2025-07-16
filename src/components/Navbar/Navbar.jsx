@@ -117,10 +117,10 @@ const Navbar = () => {
       <div className="navbar-end">
         {!user ? (
           <div className="space-x-2 ml-2">
-            <Link to="/login" className="btn btn-outline btn-sm">
+            <Link to="/login" className="btn btn-outline p-2 text-white">
               Login
             </Link>
-            <Link to="/register" className="btn btn-primary btn-sm">
+            <Link to="/register" className="bg-green-500  p-2 rounded-[5px]">
               Register
             </Link>
           </div>

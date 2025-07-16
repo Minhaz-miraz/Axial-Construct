@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 
 const useRole = () => {
     const {user,loading: authLoading}=useAuth();
-    // console.log(user.email)
+    console.log(user,authLoading)
  const axiosSecure = useAxiosSecure()
     
  const {

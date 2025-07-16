@@ -4,114 +4,90 @@ import { useForm } from 'react-hook-form';
 import useAuth from '../../hooks/useAuth';
 import Swal from 'sweetalert2';
 import axios from 'axios';
-import useAxiosSecure from '../../hooks/useAxiosSecure';
-
+import useAxiosSecure from '../../hooks/useAxiosSecure'
 const Register = () => {
     const [userGoogleData, setUserGoogleData] = useState({})
     const [showExtraForm, setShowExtraForm] = useState(false)
     const axiosSecure = useAxiosSecure()
     const [role, setRole] = useState('employee');
-    const { createUser, setUser, loading, setLoading, signInWithGoogle ,updateUserProfile} = useAuth()
+    const { createUser, setUser, loading, setLoading, signInWithGoogle, updateUserProfile } = useAuth()
     const [profilePic, setProfilePic] = useState('');
-      const location = useLocation();
+    const location = useLocation();
     const navigate = useNavigate();
     const from = location.state?.from || '/';
 
-    const { register, handleSubmit,refetch, formState: { errors } } = useForm();
+    const { register, handleSubmit, formState: { errors } } = useForm();
 
 
- 
- console.log(role)
-    const onSubmit = (data) => {
-        setLoading(true)
+
+    console.log(role)
+
+    const onSubmit = async (data) => {
+        setLoading(true);
         const { email, password } = data;
 
-        // Later: send to Firebase + database
-        createUser(email, password)
-            .then(result => {
-                // sweet alert if success
-                if (result) {
-                    Swal.fire({
-                        icon: "success",
-                        title:
-                            '<p class="font-bold">Successfully Registered</p>',
-                    });
-                }
+        try {
+            // Create user in Firebase
+            const result = await createUser(email, password);
+
+            if (result) {
+                Swal.fire({
+                    icon: "success",
+                    title: '<p class="font-bold">Successfully Registered</p>',
+                });
+
+                // Prepare user data for database
                 const userInfo = {
                     name: data.fullname,
                     email: data.email,
                     role: data.role,
                     designation: data.designation,
                     salary: data.salary,
-                    verified: role==='HR'? true:false,
+                    verified: data.role === 'HR' ? true : false,
                     bank_account_no: data.bank_account_no,
                     fired: false
-                }
-                const userRes = axiosSecure.post('/user', userInfo)
+                };
 
-                setUser(userRes.user)
-                setLoading(false)
-                  const userProfile = {
-                    displayName: data.name,
-                    photoURL: profilePic
+                // Save user to database with proper error handling
+                try {
+                    const userRes = await axiosSecure.post('/user', userInfo);
+                    console.log('User saved to database:', userRes.data);
+
+                    // Update Firebase profile
+                    const userProfile = {
+                        displayName: data.fullname,
+                        photoURL: profilePic
+                    };
+
+                    await updateUserProfile(userProfile);
+                    console.log('Profile updated successfully');
+
+                    // Set user data and navigate
+                    setUser({...result?.user,displayName: data.fullname,
+                        photoURL: profilePic});
+                    navigate(from);
+
+                } catch (dbError) {
+                    console.error('Database save error:', dbError);
+                    Swal.fire({
+                        icon: "error",
+                        title: '<p class="font-bold">Failed to save user data</p>',
+                        text: 'Account created but user data not saved to database'
+                    });
                 }
-                updateUserProfile(userProfile)
-                    .then(() => {
-                        console.log('profile name pic updated');
-                        
-                        navigate(from);
-                        refetch()
-                    })
-                    .catch(error => {
-                        console.log(error)
-                    })
             }
-            )
-            .catch(error => {
-                console.error(error);
-            })
+        } catch (error) {
+            console.error('Registration error:', error);
+            Swal.fire({
+                icon: "warning",
+                title: '<p class="font-bold">Registration failed</p>',
+            });
+        } finally {
+            setLoading(false);
+        }
     };
 
-    useEffect(() => {
-        if (loading) {
-            let timerInterval;
-            Swal.fire({
-                title: "wait few moment!",
-
-                timer: 2000,
-                timerProgressBar: true,
-                didOpen: () => {
-                    Swal.showLoading();
-                    const timer = Swal.getPopup().querySelector("b");
-                    timerInterval = setInterval(() => {
-                        timer.textContent = `${Swal.getTimerLeft()}`;
-                    }, 100);
-                },
-                willClose: () => {
-                    clearInterval(timerInterval);
-                }
-            });
-        }
-
-    }, [loading]);
-    //  const userProfile = {
-    //                 displayName: data.name,
-    //                 photoURL: profilePic
-    //             }
-    //  updateUserProfile(userProfile)
-    //                 .then(() => {
-    //                     console.log('profile name pic updated');
-    //                     navigate(from);
-    //                 })
-    //                 .catch(error => {
-    //                     console.log(error)
-    //                 })
-
-            
-    //         .catch(error => {
-    //             console.error(error);
-    //         })
-
+    // Fixed Google login handler
     const handleGoogleLogin = async () => {
         try {
             const res = await signInWithGoogle();
@@ -121,30 +97,44 @@ const Register = () => {
                 email: googleUser.email,
                 photo: googleUser.photoURL,
             });
-            setShowExtraForm(true); // trigger modal
+            setShowExtraForm(true);
         } catch (error) {
             console.error('Google Sign-in Error:', error);
+            Swal.fire({
+                icon: "error",
+                title: "Google Sign-in Failed",
+                text: error.message
+            });
         }
     };
-    const handleGoogleSubmit = async (extraData) => {
-        const finalUser = {
-            ...userGoogleData,
-            ...extraData
-        };
 
+    // Fixed Google submit handler
+    const handleGoogleSubmit = async (extraData) => {
         try {
-            await axiosSecure.post('/user', finalUser);
+            const finalUser = {
+                ...userGoogleData,
+                ...extraData,
+                verified: extraData.role === 'HR' ? true : false,
+                fired: false
+            };
+
+            const response = await axiosSecure.post('/user', finalUser);
+            console.log('Google user saved:', response.data);
+
             Swal.fire("Success", "Account created!", "success");
             setShowExtraForm(false);
+            navigate(from);
+
         } catch (err) {
-            console.error(err);
-            Swal.fire("Error", "Could not save user", "error");
+            console.error('Google user save error:', err);
+            Swal.fire("Error", "Could not save user data", "error");
         }
     };
 
     ;
     // upload img to imgbb
     const handleImageUpload = async (e) => {
+        console.log('hello')
         const image = e.target.files[0];
         console.log(image)
 
@@ -152,8 +142,9 @@ const Register = () => {
         formData.append('image', image);
 
 
-        const imagUploadUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
+        const imagUploadUrl =` https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_upload_key}`
         const res = await axios.post(imagUploadUrl, formData)
+        console.log(res)
 
         setProfilePic(res.data.data.url);
     }
@@ -324,70 +315,70 @@ const Register = () => {
                                         onChange={(e) => setRole(e.target.value)}
                                     >
                                         <option value="employee">Employee</option>
-                                        
+
                                     </select>
                                     {errors.role && <p className="text-red-500 text-sm">{errors.role.message}</p>}
-                                
 
-                                {/* Designation (Only if role is Employee) */}
-                                {role === "employee" && (
+
+                                    {/* Designation (Only if role is Employee) */}
+                                    {role === "employee" && (
+                                        <div>
+                                            <label className="label">Designation</label>
+                                            <select
+                                                className="select select-bordered w-full"
+                                                {...register("designation", { required: "Designation is required" })}
+                                            >
+                                                <option value="select">select</option>
+                                                <option value="Managing Director">Managing Director</option>
+                                                <option value="Sales Executive">Sales Executive</option>
+                                                <option value="Digital Marketer">Digital Marketer</option>
+                                                <option value="Logistics">Logistics</option>
+                                                <option value="Junior Engineer">Junior Engineer</option>
+                                            </select>
+                                            {errors.designation && (
+                                                <p className="text-red-500 text-sm">{errors.designation.message}</p>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {/* Bank Account */}
                                     <div>
-                                        <label className="label">Designation</label>
-                                        <select
-                                            className="select select-bordered w-full"
-                                            {...register("designation", { required: "Designation is required" })}
-                                        >
-                                            <option value="select">select</option>
-                                            <option value="Managing Director">Managing Director</option>
-                                            <option value="Sales Executive">Sales Executive</option>
-                                            <option value="Digital Marketer">Digital Marketer</option>
-                                            <option value="Logistics">Logistics</option>
-                                            <option value="Junior Engineer">Junior Engineer</option>
-                                        </select>
-                                        {errors.designation && (
-                                            <p className="text-red-500 text-sm">{errors.designation.message}</p>
+                                        <label className="label">Bank Account No</label>
+                                        <input
+                                            type="text"
+                                            placeholder="Account number"
+                                            {...register("bank_account_no", { required: "Bank account number is required" })}
+                                            className="input input-bordered w-full"
+                                        />
+                                        {errors.bank_account_no && (
+                                            <p className="text-red-500 text-sm">{errors.bank_account_no.message}</p>
                                         )}
                                     </div>
-                                )}
 
-                                {/* Bank Account */}
-                                <div>
-                                    <label className="label">Bank Account No</label>
-                                    <input
-                                        type="text"
-                                        placeholder="Account number"
-                                        {...register("bank_account_no", { required: "Bank account number is required" })}
-                                        className="input input-bordered w-full"
-                                    />
-                                    {errors.bank_account_no && (
-                                        <p className="text-red-500 text-sm">{errors.bank_account_no.message}</p>
-                                    )}
-                                </div>
-
-                                {/* Salary */}
-                                <div>
-                                    <label className="label">Salary</label>
-                                    <input
-                                        type="number"
-                                        placeholder="Salary"
-                                        {...register("salary", { required: "Salary is required" })}
-                                        className="input input-bordered w-full"
-                                    />
-                                    {errors.salary && <p className="text-red-500 text-sm">{errors.salary.message}</p>}
-                                </div>
-                                {/* Add more fields as needed */}
-                                <button type="submit" className="btn btn-primary">Complete Registration</button>
-                            </form>
+                                    {/* Salary */}
+                                    <div>
+                                        <label className="label">Salary</label>
+                                        <input
+                                            type="number"
+                                            placeholder="Salary"
+                                            {...register("salary", { required: "Salary is required" })}
+                                            className="input input-bordered w-full"
+                                        />
+                                        {errors.salary && <p className="text-red-500 text-sm">{errors.salary.message}</p>}
+                                    </div>
+                                    {/* Add more fields as needed */}
+                                    <button type="submit" className="btn btn-primary">Complete Registration</button>
+                                </form>
                             </Modal>
                         )}
 
-                    {/* Submit */}
-                    <button type="submit" className="btn btn-primary w-full">
-                        Register
-                    </button>
-                </form>
+                        {/* Submit */}
+                        <button type="submit" className="btn btn-primary w-full">
+                            Register
+                        </button>
+                    </form>
+                </div>
             </div>
-        </div>
         </div >
     );
 };
